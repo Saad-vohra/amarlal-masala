@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
-import { MapPin, MessageCircle, Phone } from "lucide-react";
+import { MapPin, Phone } from "lucide-react";
+import WhatsAppIcon from "./WhatsAppIcon";
 import { site } from "@/lib/data";
 
 const quick = [
@@ -73,7 +74,7 @@ export default function Footer() {
                 <address className="not-italic leading-relaxed">{site.addressLines[0]}<br />{site.addressLines[1]}</address>
               </li>
               <li className="flex gap-3">
-                <MessageCircle size={16} className="mt-0.5 shrink-0 text-gold" />
+                <WhatsAppIcon size={16} className="mt-0.5 shrink-0 text-gold" />
                 <a href={site.whatsapp} target="_blank" rel="noopener noreferrer" className="hover:text-gold">Chat on WhatsApp</a>
               </li>
             </ul>

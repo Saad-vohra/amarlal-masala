@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowUpRight, ChevronRight, MessageCircle, Phone } from "lucide-react";
+import { ArrowUpRight, ChevronRight, Phone } from "lucide-react";
+import WhatsAppIcon from "@/components/WhatsAppIcon";
 import ProductCard from "@/components/ProductCard";
 import ProductGallery from "@/components/ProductGallery";
 import Reveal from "@/components/Reveal";
@@ -96,7 +97,7 @@ export default async function ProductPage({ params }: Props) {
                 <p className="mt-2 text-sm text-ivory/70">Distributors, retailers and institutions — enquire about supply and institutional packs.</p>
                 <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
                   <Link href="/partnerships#enquiry" className="btn-ivory max-sm:min-h-[50px]">Business Enquiry <ArrowUpRight size={15} /></Link>
-                  <a href={`${site.whatsapp}?text=${waText}`} target="_blank" rel="noopener noreferrer" className="btn-outline-light max-sm:min-h-[50px]"><MessageCircle size={15} /> WhatsApp</a>
+                  <a href={`${site.whatsapp}?text=${waText}`} target="_blank" rel="noopener noreferrer" className="btn-outline-light max-sm:min-h-[50px]"><WhatsAppIcon size={15} /> WhatsApp</a>
                 </div>
                 <a href={site.phoneHref} className="mt-5 flex items-center gap-2 text-[13px] text-ivory/65 hover:text-gold"><Phone size={14} /> {site.phone}</a>
               </div>

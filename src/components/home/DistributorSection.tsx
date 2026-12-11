@@ -1,5 +1,6 @@
 import Image from "next/image";
-import { Phone, MessageCircle } from "lucide-react";
+import { Phone } from "lucide-react";
+import WhatsAppIcon from "../WhatsAppIcon";
 import EnquiryForm from "../EnquiryForm";
 import Reveal from "../Reveal";
 import { site } from "@/lib/data";
@@ -25,7 +26,7 @@ export default function DistributorSection() {
               {site.phone}
             </a>
             <a href={site.whatsapp} target="_blank" rel="noopener noreferrer" className="flex items-center gap-4 text-[#123D2E] transition-colors hover:text-[#B18B4C]">
-              <span className="grid h-11 w-11 place-items-center rounded-full border border-[#D6CCB9] bg-[#F9F6EF]"><MessageCircle size={16} /></span>
+              <span className="grid h-11 w-11 place-items-center rounded-full border border-[#D6CCB9] bg-[#F9F6EF]"><WhatsAppIcon size={16} /></span>
               WhatsApp us
             </a>
           </Reveal>

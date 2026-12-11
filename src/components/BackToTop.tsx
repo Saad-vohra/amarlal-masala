@@ -1,5 +1,6 @@
 "use client";
-import { ArrowUp, MessageCircle } from "lucide-react";
+import { ArrowUp } from "lucide-react";
+import WhatsAppIcon from "./WhatsAppIcon";
 import { useEffect, useState } from "react";
 import { site } from "@/lib/data";
 
@@ -30,7 +31,7 @@ export default function BackToTop() {
           pastHero ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-4 opacity-0"
         }`}
       >
-        <MessageCircle size={20} />
+        <WhatsAppIcon size={20} />
       </a>
       <button
         type="button"

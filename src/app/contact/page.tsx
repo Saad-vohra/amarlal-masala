@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { Clock, MapPin, MessageCircle, Phone } from "lucide-react";
+import { Clock, MapPin, Phone } from "lucide-react";
+import WhatsAppIcon from "@/components/WhatsAppIcon";
 import PageHero from "@/components/PageHero";
 import Reveal from "@/components/Reveal";
 import EnquiryForm from "@/components/EnquiryForm";
@@ -13,7 +14,7 @@ export const metadata: Metadata = {
 export default function ContactPage() {
   const cards = [
     { icon: Phone, label: "Customer care", value: site.phone, href: site.phoneHref },
-    { icon: MessageCircle, label: "WhatsApp", value: "Chat with us", href: site.whatsapp, ext: true },
+    { icon: WhatsAppIcon, label: "WhatsApp", value: "Chat with us", href: site.whatsapp, ext: true },
     { icon: Clock, label: "Hours", value: site.careHours },
   ];
   return (
