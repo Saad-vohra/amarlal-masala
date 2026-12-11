@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { ArrowUpRight } from "lucide-react";
 import PageHero from "@/components/PageHero";
 import ProductCard from "@/components/ProductCard";
+import { swipeItem, swipeRow } from "@/lib/swipe";
 import Reveal from "@/components/Reveal";
 import { categories, getCategory, productsIn } from "@/lib/data";
 
@@ -37,13 +38,13 @@ export default async function CategoryPage({ params }: Props) {
         imageAlt={c.name}
       />
       <section className="container-lux py-12 sm:py-16 lg:py-24">
-        <div className="mb-10 flex items-baseline justify-between border-b border-forest/10 pb-5">
-          <h2 className="text-3xl text-forest">In this collection</h2>
+        <div className="mb-6 flex items-baseline justify-between gap-4 border-b border-forest/10 pb-4 sm:mb-10 sm:pb-5">
+          <h2 className="text-[1.5rem] text-forest sm:text-3xl">In this collection</h2>
           <p className="text-[12px] uppercase tracking-[0.18em] text-charcoal/55">{items.length} products</p>
         </div>
-        <ul className="grid grid-cols-2 gap-x-5 gap-y-12 md:grid-cols-3 lg:grid-cols-4">
+        <ul className={`grid grid-cols-2 gap-x-5 gap-y-12 md:grid-cols-3 lg:grid-cols-4 ${swipeRow}`}>
           {items.map((p, i) => (
-            <Reveal as="li" key={p.slug} delay={(i % 4) * 0.06}><ProductCard product={p} variant="cream" /></Reveal>
+            <Reveal as="li" key={p.slug} delay={(i % 4) * 0.06} className={swipeItem}><ProductCard product={p} variant="cream" /></Reveal>
           ))}
         </ul>
       </section>
