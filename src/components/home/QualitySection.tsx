@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import Reveal from "../Reveal";
 import { site } from "@/lib/data";
+import MobileMarquee from "../MobileMarquee";
 
 export const marks = [
   { src: "/images/brand/fssai.webp", alt: "FSSAI", w: 259, h: 154, label: "FSSAI licensed", note: `Lic. No. ${site.fssaiLicence}` },
@@ -10,6 +11,25 @@ export const marks = [
   { src: "/images/brand/gs1.webp", alt: "GS1", w: 230, h: 188, label: "GS1", note: "As featured in our catalogue" },
   { src: "/images/brand/make-in-india.webp", alt: "Make in India", w: 933, h: 425, label: "Made in India", note: "Proudly from Gujarat", invert: true },
 ];
+
+/** Phone-only auto-scrolling row of the quality marks (used on the homepage and the Quality page). */
+export function MarksMarquee({ className = "" }: { className?: string }) {
+  return (
+    <MobileMarquee label="Quality marks" className={className}>
+      {marks.map((m) => (
+        <li key={m.label} className="mr-3 flex w-[220px] shrink-0 items-center gap-3 border border-forest/10 bg-ivory/60 px-3.5 py-3">
+          <div className={`flex h-11 w-14 shrink-0 items-center justify-center ${m.invert ? "rounded bg-forest px-1.5" : ""}`}>
+            <Image src={m.src} alt={m.alt} width={m.w} height={m.h} className="max-h-9 w-auto object-contain" />
+          </div>
+          <div className="min-w-0">
+            <p className="font-serif text-[1.05rem] leading-tight text-forest">{m.label}</p>
+            <p className="text-[11px] leading-snug text-charcoal/55">{m.note}</p>
+          </div>
+        </li>
+      ))}
+    </MobileMarquee>
+  );
+}
 
 export default function QualitySection() {
   return (
@@ -23,26 +43,7 @@ export default function QualitySection() {
               Amarlal Masala operates under FSSAI licence and presents the AGMARK, GS1 and Made in India marks in its catalogue. Our premium range carries the Amarlal 100% Guarantee quality seal on pack.
             </p>
           </Reveal>
-          {/* Mobile: one auto-scrolling row of marks (pauses on touch; swipeable when reduced motion is on) */}
-          <Reveal className="no-scrollbar -mx-5 mt-7 overflow-hidden [mask-image:linear-gradient(90deg,transparent,#000_8%,#000_92%,transparent)] motion-reduce:overflow-x-auto sm:hidden">
-            <div className="flex w-max animate-[marquee_22s_linear_infinite] active:[animation-play-state:paused] motion-reduce:animate-none motion-reduce:px-5">
-              {[0, 1].map((copy) => (
-                <ul key={copy} className="flex" aria-hidden={copy === 1 || undefined} aria-label={copy === 0 ? "Quality marks" : undefined}>
-                  {marks.map((m) => (
-                    <li key={m.label} className="mr-3 flex w-[220px] shrink-0 items-center gap-3 border border-forest/10 bg-ivory/60 px-3.5 py-3">
-                      <div className={`flex h-11 w-14 shrink-0 items-center justify-center ${m.invert ? "rounded bg-forest px-1.5" : ""}`}>
-                        <Image src={m.src} alt={copy === 0 ? m.alt : ""} width={m.w} height={m.h} className="max-h-9 w-auto object-contain" />
-                      </div>
-                      <div className="min-w-0">
-                        <p className="font-serif text-[1.05rem] leading-tight text-forest">{m.label}</p>
-                        <p className="text-[11px] leading-snug text-charcoal/55">{m.note}</p>
-                      </div>
-                    </li>
-                  ))}
-                </ul>
-              ))}
-            </div>
-          </Reveal>
+          <MarksMarquee className="-mx-5 mt-7" />
           <ul className="mt-12 hidden grid-cols-2 gap-px bg-forest/10 sm:grid">
             {marks.map((m, i) => (
               <Reveal as="li" key={m.label} delay={i * 0.06} className="flex flex-col items-start gap-4 bg-cream p-6">

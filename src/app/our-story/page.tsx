@@ -4,18 +4,13 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import PageHero from "@/components/PageHero";
 import Reveal from "@/components/Reveal";
+import JourneyTimeline from "@/components/JourneyTimeline";
+import { chapters } from "@/lib/journey";
 
 export const metadata: Metadata = {
   title: "Our Story — Since 1992",
   description: "The story of Amarlal Masala — born from the entrepreneurial vision of Late Shri Parshottamdas Khimani in Godhra, Gujarat, in 1992.",
 };
-
-const chapters = [
-  { k: "1992", t: "A vision takes root", b: "Amarlal Masala is founded in Godhra, Gujarat, born from the entrepreneurial spirit of Late Shri Parshottamdas Khimani." },
-  { k: "Craft", t: "Spices as a passion", b: "Crafting exceptional flavours becomes our expertise — handpicking fine ingredients and blending them with care, so every spice tells a story of authenticity and taste." },
-  { k: "Range", t: "From spices to staples", b: "Our range grows from grounded and blended spices to powdered spices, papad, instant flours, instant mixes, whole spices and soya chunks." },
-  { k: "Family", t: "Three brands, one standard", b: "Alongside Amarlal, the Varun and SoyaKesar brands bring our flavours to more kitchens and budgets — together with institutional packs for businesses." },
-];
 
 export default function OurStoryPage() {
   return (
@@ -66,13 +61,15 @@ export default function OurStoryPage() {
         </div>
       </section>
 
-      <section className="bg-cream py-16 sm:py-24 lg:py-32">
+      <section className="bg-cream py-16 max-md:bg-[#F3EEE2] max-sm:py-14 sm:py-24 lg:py-32">
         <div className="container-lux">
           <Reveal className="max-w-2xl">
             <p className="eyebrow eyebrow-line text-brand">Our journey</p>
-            <h2 className="mt-6 text-5xl leading-[1.02] text-forest sm:text-6xl">A brand built on authentic flavour</h2>
+            <h2 className="mt-6 text-5xl leading-[1.02] text-forest max-sm:mt-4 max-sm:text-[2.3rem] sm:text-6xl">A brand built on authentic flavour</h2>
           </Reveal>
-          <ol className="relative mt-16 grid gap-10 md:grid-cols-4 md:gap-8">
+          {/* Mobile & small tablet: vertical timeline. From 768px up: the original four-column row. */}
+          <JourneyTimeline />
+          <ol className="relative mt-16 hidden gap-10 md:grid md:grid-cols-4 md:gap-8">
             <div className="absolute left-0 right-0 top-[38px] hidden h-px bg-forest/20 md:block" aria-hidden />
             {chapters.map((c, i) => (
               <Reveal as="li" key={c.k} delay={i * 0.08} className="relative">

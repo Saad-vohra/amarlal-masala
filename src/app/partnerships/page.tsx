@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import PageHero from "@/components/PageHero";
 import Reveal from "@/components/Reveal";
+import MobileMarquee from "@/components/MobileMarquee";
 import EnquiryForm from "@/components/EnquiryForm";
 import { offerings } from "@/components/home/PartnershipSection";
 import { site } from "@/lib/data";
@@ -29,7 +30,15 @@ export default function PartnershipsPage() {
       />
 
       <section className="border-b border-forest/10 bg-cream">
-        <ul className="container-lux grid divide-y divide-forest/10 sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+        <MobileMarquee label="Why partner with Amarlal" duration={20} className="py-5">
+          {why.map((w) => (
+            <li key={w.k} className="mr-7 shrink-0 border-r border-forest/10 pr-7">
+              <p className="font-serif text-[1.75rem] leading-tight text-forest">{w.k}</p>
+              <p className="mt-0.5 whitespace-nowrap text-[10px] uppercase tracking-[0.18em] text-charcoal/55">{w.v}</p>
+            </li>
+          ))}
+        </MobileMarquee>
+        <ul className="container-lux hidden divide-y divide-forest/10 sm:grid sm:grid-cols-3 sm:divide-x sm:divide-y-0">
           {why.map((w) => (
             <li key={w.k} className="py-8 sm:px-8 sm:first:pl-0">
               <p className="font-serif text-4xl text-forest">{w.k}</p>

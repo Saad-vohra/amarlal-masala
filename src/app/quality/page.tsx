@@ -4,7 +4,7 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import PageHero from "@/components/PageHero";
 import Reveal from "@/components/Reveal";
-import { marks } from "@/components/home/QualitySection";
+import { MarksMarquee, marks } from "@/components/home/QualitySection";
 import { site } from "@/lib/data";
 
 export const metadata: Metadata = {
@@ -36,7 +36,8 @@ export default function QualityPage() {
             <p className="eyebrow eyebrow-line text-brand">Marks &amp; licences</p>
             <h2 className="mt-6 text-5xl leading-[1.02] text-forest sm:text-6xl">As presented in our catalogue</h2>
           </Reveal>
-          <ul className="mt-14 grid gap-px bg-forest/10 sm:grid-cols-2 lg:grid-cols-4">
+          <MarksMarquee className="-mx-5 mt-8" />
+          <ul className="mt-14 hidden gap-px bg-forest/10 sm:grid sm:grid-cols-2 lg:grid-cols-4">
             {marks.map((m, i) => (
               <Reveal as="li" key={m.label} delay={i * 0.06} className="flex flex-col gap-8 bg-ivory p-8">
                 <div className={`flex h-24 items-center ${m.invert ? "w-fit bg-forest px-4" : ""}`}>
